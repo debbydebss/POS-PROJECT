@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export const initialState  = {
+export const initialState = {
   name: "",
   price: "",
   image: ""
@@ -17,7 +17,7 @@ export async function addProduct(newProduct, products, setProducts, setNewProduc
   setProducts([...products, newItem]);
 
   try {
-    const res = await axios.post("http://localhost:3000/api/product/addProducts", newProduct);
+    const res = await axios.post(import.meta.env.VITE_SERVER_URL + "/api/product/addProducts", newProduct);
 
     // Reset input fields
     setNewProduct({ pname: "", price: "", image: "" });
